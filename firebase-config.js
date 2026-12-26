@@ -1,5 +1,5 @@
 export const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyARNQbGV44YtF2I_KSsX_lKpro_3wHmspg",
+  apiKey: "AIzaSyARNQbGV44YtF2l_KSsX_lKpro_3wHmspg",
   authDomain: "reto-movie.firebaseapp.com",
   projectId: "reto-movie",
   storageBucket: "reto-movie.firebasestorage.app",
@@ -14,7 +14,7 @@ export const APP_DEFAULTS = {
   PRICE_INR: 30,
   TRIAL_DAYS: 30,
   PLAN_DAYS: 30,
-  QR_IMAGE_URL: "", // Repo mein qr.png daalo to "./qr.png" likh sakte ho, ya admin.html se upload karo
+  QR_IMAGE_URL: "./qr.jpg",
   TMDB_API_KEY: "4150581ccf3ec551c12884bbf92d041d",
   EMAILJS_SERVICE_ID: "service_ydhq81o",
   EMAILJS_TEMPLATE_ID: "template_ctcykhi",
