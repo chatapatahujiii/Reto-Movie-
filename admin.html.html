@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RETO MOVIE™ // ADMIN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#050505;--s1:#0c0c0c;--s2:#141414;--bd:#262626;--bds:#f2f2ee;--ink:#f5f5f0;--dim:#9a9a94;--faint:#5e5e5a;--ok:#38e57d;--warn:#f5c451;--bad:#ff3b30;--r:12px;--fd:'Syne',sans-serif;--fs:'Space Grotesk',sans-serif;--fm:'Space Mono',monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:var(--fs);min-height:100vh}
+    .hidden{display:none!important}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:1px solid var(--bds);background:var(--ink);color:var(--bg);font-family:var(--fm);font-size:10.5px;font-weight:700;text-transform:uppercase;border-radius:7px;cursor:pointer;white-space:nowrap}
+    .btn-o{background:transparent;color:var(--ink);border-color:var(--bd)}
+    .btn-ok{background:transparent;color:var(--ok);border-color:rgba(56,229,125,.55)}
+    .btn-ok:hover{background:var(--ok);color:#050505}
+    .btn-d{background:transparent;color:#ff6961;border-color:rgba(255,59,48,.55)}
+    .btn-d:hover{background:var(--bad);color:#fff}
+    .btn-xs{padding:5px 9px;font-size:9.5px}
+    .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+    .field label{font-family:var(--fm);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+    .input,select,textarea{width:100%;padding:9px 11px;background:var(--bg);border:1px solid var(--bd);border-radius:7px;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none}
+    .input:focus,select:focus,textarea:focus{border-color:var(--bds)}
+    .tag{font-family:var(--fm);font-size:9.5px;font-weight:700;text-transform:uppercase;padding:3px 7px;border:1px solid var(--bd);border-radius:999px;display:inline-block}
+    .tag.ok{border-color:var(--ok);color:var(--ok)}.tag.warn{border-color:var(--warn);color:var(--warn)}.tag.off{border-color:var(--bad);color:#ff7d76}
+    .badge{background:var(--bad);color:#fff;font-family:var(--fm);font-size:9px;padding:1px 6px;border-radius:999px;margin-left:4px}
+
+    #login-view{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .login-card{width:100%;max-width:400px;border:1px solid var(--bds);background:var(--s1);border-radius:var(--r);padding:26px;box-shadow:7px 7px 0 #141414}
+    h1,h2{font-family:var(--fd);text-transform:uppercase}
+    .err{margin-top:10px;font-family:var(--fm);font-size:11px;color:#ff9c97;border-left:3px solid var(--bad);padding:8px 10px;background:var(--bg)}
+
+    header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    main{width:min(1180px,100%);margin:0 auto;padding:20px}
+    .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:20px}
+    .tab{border:1px solid var(--bd);background:transparent;color:var(--dim);font-family:var(--fm);font-size:10.5px;font-weight:700;text-transform:uppercase;padding:8px 13px;border-radius:999px;cursor:pointer}
+    .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .stat{border:1px solid var(--bd);background:var(--s1);border-radius:10px;padding:16px}
+    .stat .k{font-family:var(--fm);font-size:9.5px;color:var(--faint);text-transform:uppercase}
+    .stat .v{font-family:var(--fd);font-size:28px;font-weight:800;margin-top:4px}
+    .panel{border:1px solid var(--bd);background:var(--s1);border-radius:var(--r);padding:18px;margin-bottom:18px}
+    .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+    .qr-prev-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0;padding:12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)}
+    .qr-prev-box{width:110px;background:#fff;padding:6px;border-radius:8px;flex-shrink:0}
+    .qr-prev-box img{width:100%;height:auto;display:block;border-radius:3px}
+    .tw{overflow-x:auto;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+    table{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:11px}
+    th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+    th{color:var(--faint);font-size:9.5px;text-transform:uppercase}
+    tr:last-child td{border-bottom:0}
+    .row-card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:8px}
+    #toast{position:fixed;bottom:20px;right:20px;z-index:99;background:var(--ink);color:var(--bg);font-family:var(--fm);font-size:11px;font-weight:700;padding:10px 14px;border-radius:7px;max-width:320px}
+  </style>
+</head>
+<body>
+
+  <section id="login-view">
+    <div class="login-card">
+      <h1 style="font-size:22px">RETO MOVIE™</h1>
+      <div style="font-family:var(--fm);font-size:10px;color:var(--dim);margin:4px 0 18px">// LIVE ADMIN CONSOLE</div>
+      <form id="f-admin">
+        <div class="field"><label>Admin Gmail</label><input class="input" type="email" id="a-em" placeholder="adnanal8466@gmail.com" required /></div>
+        <div class="field"><label>Password</label><input class="input" type="password" id="a-pw" placeholder="Admin password" required /></div>
+        <button class="btn" style="width:100%" type="submit">Unlock Live Panel</button>
+      </form>
+      <div id="a-err" class="err hidden"></div>
+    </div>
+  </section>
+
+  <div id="admin-view" class="hidden">
+    <header>
+      <div><h2 style="font-size:19px">RETO MOVIE™ // ADMIN</h2><div id="a-badge" style="font-family:var(--fm);font-size:10px;color:var(--dim)"></div></div>
+      <div style="display:flex;gap:8px"><a class="btn btn-o btn-xs" href="./index.html" target="_blank">Open Site ↗</a><button class="btn btn-d btn-xs" id="btn-out">Logout</button></div>
+    </header>
+
+    <main>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-t="status">Status</button>
+        <button class="tab" data-t="payments">Payments <span id="p-badge" class="badge hidden">0</span></button>
+        <button class="tab" data-t="users">Users</button>
+        <button class="tab" data-t="catalog">Catalog</button>
+        <button class="tab" data-t="servers">Servers</button>
+      </div>
+
+      <!-- STATUS -->
+      <section id="t-status">
+        <div class="stats">
+          <div class="stat"><div class="k">Total Users</div><div class="v" id="s-users">0</div></div>
+          <div class="stat"><div class="k">Active Plans</div><div class="v" id="s-active">0</div></div>
+          <div class="stat"><div class="k">Pending UTRs</div><div class="v" id="s-pend">0</div></div>
+          <div class="stat"><div class="k">Custom Movies</div><div class="v" id="s-mov">0</div></div>
+        </div>
+        <div class="panel">
+          <div class="g2">
+            <div class="field"><label>Live Site Mode</label><select id="c-mode"><option value="online">ONLINE</option><option value="notice">ONLINE + BANNER</option><option value="maintenance">MAINTENANCE LOCK</option></select></div>
+            <div class="field"><label>Announcement / Maintenance Message</label><input class="input" id="c-msg" placeholder="e.g. Weekend update live!" /></div>
+          </div>
+          <button class="btn" id="btn-save-st">Publish Live Status</button>
+        </div>
+      </section>
+
+      <!-- PAYMENTS + QR -->
+      <section id="t-payments" class="hidden">
+        <div class="panel">
+          <div class="g3">
+            <div class="field"><label>Alert Gmail</label><input class="input" id="c-aem" placeholder="adnanal8466@gmail.com" /></div>
+            <div class="field"><label>Your UPI ID</label><input class="input" id="c-upi" placeholder="name@okaxis" /></div>
+            <div class="field"><label>Payee Name</label><input class="input" id="c-payee" placeholder="Reto Movie" /></div>
+            <div class="field"><label>Price (₹)</label><input class="input" type="number" id="c-price" value="30" /></div>
+            <div class="field"><label>Free Trial Days (max 30)</label><input class="input" type="number" id="c-trial" min="0" max="30" value="30" /></div>
+            <div class="field"><label>Paid Plan Days</label><input class="input" type="number" id="c-days" min="1" value="30" /></div>
+          </div>
+          <div class="field"><label>QR Image URL or Repo File (optional — e.g. ./qr.png or https://...)</label><input class="input" id="c-qr" placeholder="./qr.png or https://.../qr.png" /></div>
+          <div class="qr-prev-row">
+            <div class="qr-prev-box hidden" id="qr-prev-wrap"><img id="qr-prev-img" src="" alt="QR Preview" /></div>
+            <div>
+              <div style="font-family:var(--fm);font-size:10px;color:var(--dim);margin-bottom:6px" id="qr-prev-state">No custom QR uploaded — UPI ID se auto QR banega.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <label class="btn btn-o btn-xs" style="cursor:pointer">Upload QR Screenshot (Auto-Resize)<input type="file" id="c-qr-file" accept="image/png,image/jpeg,image/webp" class="hidden" /></label>
+                <button class="btn btn-o btn-xs" type="button" id="btn-clr-qr">Clear QR</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn" type="button" id="btn-save-pay">Save Payment &amp; QR Settings</button>
+        </div>
+        <div class="tw"><table><thead><tr><th>Gmail</th><th>Amount</th><th>UTR</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="p-body"></tbody></table></div>
+      </section>
+
+      <!-- USERS -->
+      <section id="t-users" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-family:var(--fm);font-size:11px;color:var(--dim)">Live Gmail Directory (no passwords)</span><button class="btn btn-o btn-xs" id="btn-exp">Export JSON</button></div>
+        <div class="tw"><table><thead><tr><th>Gmail</th><th>Plan</th><th>Days Left</th><th>Last Login</th><th>Actions</th></tr></thead><tbody id="u-body"></tbody></table></div>
+      </section>
+
+      <!-- CATALOG -->
+      <section id="t-catalog" class="hidden">
+        <div class="panel">
+          <div class="g2">
+            <div class="field"><label>Title</label><input class="input" id="m-t" placeholder="Movie title" /></div>
+            <div class="field"><label>Language</label><select id="m-l"><option value="hi">Hindi</option><option value="en">English</option></select></div>
+          </div>
+          <div class="g3">
+            <div class="field"><label>Genre</label><select id="m-g"><option value="28">Action</option><option value="878">Sci-Fi</option><option value="53">Thriller</option><option value="18">Drama</option><option value="27">Horror</option></select></div>
+            <div class="field"><label>Year</label><input class="input" id="m-y" placeholder="2026" /></div>
+            <div class="field"><label>Rating</label><input class="input" id="m-r" placeholder="8.5" /></div>
+          </div>
+          <div class="g2">
+            <div class="field"><label>Poster URL</label><input class="input" id="m-p" placeholder="https://..." /></div>
+            <div class="field"><label>Embed / Direct MP4 URL</label><input class="input" id="m-e" placeholder="https://youtube.com/embed/... or .mp4" /></div>
+          </div>
+          <div class="field"><label>Overview</label><textarea id="m-o" rows="2"></textarea></div>
+          <button class="btn" id="btn-add-m">+ Add Live Movie</button>
+        </div>
+        <div id="m-list"></div>
+      </section>
+
+      <!-- SERVERS -->
+      <section id="t-servers" class="hidden">
+        <div class="panel">
+          <p style="font-family:var(--fm);font-size:11px;color:var(--dim);margin-bottom:14px">SRV-01 auto-loads official TMDB trailers. Niche SRV-02 to SRV-07 configure karo (use <code>{id}</code> for movie ID).</p>
+          <div id="srv-rows"></div>
+          <button class="btn" id="btn-save-srv">Save Live Servers</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { FIREBASE_CONFIG, APP_DEFAULTS } from "./firebase-config.js";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const DAY = 86400000;
+    const $ = id => document.getElementById(id);
+    const esc = (v="") => String(v).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    const fmtD = t => { try { return t ? new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}) : "—"; } catch { return "—"; } };
+    const isUpi = u => /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(String(u).trim());
+    const toast = m => { const e=$("toast"); e.textContent=m; e.classList.remove("hidden"); clearTimeout(toast._t); toast._t=setTimeout(()=>e.classList.add("hidden"),2800); };
+
+    const S = { cfg:{}, users:[], payments:[], movies:[], unsubs:[], qrData:"" };
+    const clearSubs = () => { S.unsubs.forEach(f => { try{f();}catch{} }); S.unsubs=[]; };
+    const defaultSrvs = () => [2,3,4,5,6,7].map(n => ({ name:`SRV-0${n}`, health:"standby", url:"" }));
+
+    function compressQrFile(file) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onerror = () => reject(new Error("Image read nahi hui."));
+        fr.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Valid image file nahi hai."));
+          img.onload = () => {
+            const maxDim = 520;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+            if (dataUrl.length > 520000) return reject(new Error("Image abhi bhi badi hai. Crop karke try karo."));
+            resolve(dataUrl);
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(file);
+      });
+    }
+
+    function renderQrPreview() {
+      const urlVal = $("c-qr").value.trim();
+      const savedData = (S.cfg.QR_IMAGE_URL || "").startsWith("data:image/") ? S.cfg.QR_IMAGE_URL : "";
+      const upi = $("c-upi").value.trim();
+      const price = Number($("c-price").value) || 30;
+      const payee = $("c-payee").value.trim() || "Reto Movie";
+      let src = "", msg = "No custom QR set — valid UPI ID daalne par auto QR banega.";
+
+      if (S.qrData) {
+        src = S.qrData;
+        msg = "Naya QR screenshot ready hai — niche Save button dabao!";
+      } else if (urlVal) {
+        src = urlVal;
+        msg = "Custom QR URL / repo file active.";
+      } else if (savedData) {
+        src = savedData;
+        msg = "Uploaded QR Firestore mein saved hai (live).";
+      } else if (isUpi(upi)) {
+        const upiLink = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payee)}&am=${encodeURIComponent(price)}&cu=INR`;
+        src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(upiLink)}`;
+        msg = "Auto-generated UPI QR preview (custom upload nahi hai).";
+      }
+
+      $("qr-prev-state").textContent = msg;
+      if (src) {
+        $("qr-prev-img").src = src;
+        $("qr-prev-wrap").classList.remove("hidden");
+      } else {
+        $("qr-prev-wrap").classList.add("hidden");
+      }
+    }
+
+    $("f-admin").addEventListener("submit", async e => {
+      e.preventDefault(); $("a-err").classList.add("hidden");
+      try { await signInWithEmailAndPassword(auth, $("a-em").value.trim(), $("a-pw").value); }
+      catch (err) { $("a-err").textContent = err.message; $("a-err").classList.remove("hidden"); }
+    });
+    $("btn-out").onclick = () => signOut(auth);
+
+    $("tabs").onclick = e => {
+      const b = e.target.closest(".tab"); if (!b) return;
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x===b));
+      ["status","payments","users","catalog","servers"].forEach(k => $("t-"+k).classList.toggle("hidden", k!==b.dataset.t));
+    };
+
+    function renderStats() {
+      const active = S.users.filter(u => (u.planExpiresAt||0) > Date.now()).length;
+      const pend = S.payments.filter(p => p.status === "pending").length;
+      $("s-users").textContent = S.users.length;
+      $("s-active").textContent = active;
+      $("s-pend").textContent = pend;
+      $("s-mov").textContent = S.movies.length;
+      $("p-badge").textContent = pend;
+      $("p-badge").classList.toggle("hidden", pend === 0);
+    }
+
+    function fillConfig() {
+      const c = S.cfg;
+      $("c-mode").value = c.siteMode || "online";
+      $("c-msg").value = c.announcement || "";
+      $("c-aem").value = c.ADMIN_EMAIL || APP_DEFAULTS.ADMIN_EMAIL;
+      $("c-upi").value = c.UPI_ID || "";
+      $("c-payee").value = c.PAYEE_NAME || "Reto Movie";
+      $("c-price").value = c.PRICE_INR || 30;
+      $("c-trial").value = c.TRIAL_DAYS ?? 30;
+      $("c-days").value = c.PLAN_DAYS || 30;
+      $("c-qr").value = (c.QR_IMAGE_URL || "").startsWith("data:image/") ? "" : (c.QR_IMAGE_URL || "");
+      renderQrPreview();
+
+      const srvs = (c.servers && c.servers.length === 6) ? c.servers : defaultSrvs();
+      $("srv-rows").innerHTML = srvs.map((sv, i) => `<div class="g3" style="margin-bottom:10px"><div class="field" style="margin:0"><label>Label 0${i+2}</label><input class="input" data-sn="${i}" value="${esc(sv.name||"SRV-0"+(i+2))}"/></div><div class="field" style="margin:0"><label>Status</label><select data-sh="${i}"><option value="standby" ${sv.health==="standby"?"selected":""}>STANDBY</option><option value="online" ${sv.health==="online"?"selected":""}>ONLINE</option><option value="slow" ${sv.health==="slow"?"selected":""}>SLOW</option><option value="offline" ${sv.health==="offline"?"selected":""}>OFFLINE</option></select></div><div class="field" style="margin:0"><label>URL Template ({id})</label><input class="input" data-su="${i}" value="${esc(sv.url||"")}" placeholder="https://.../embed/{id}"/></div></div>`).join("");
+    }
+
+    function renderUsers() {
+      const tb = $("u-body");
+      if (!S.users.length) { tb.innerHTML = `<tr><td colspan="5" style="color:var(--faint)">No users yet.</td></tr>`; return; }
+      tb.innerHTML = S.users.map(u => {
+        const ms = (u.planExpiresAt||0) - Date.now(), days = Math.max(0, Math.ceil(ms/DAY));
+        const st = ms > 0 ? `<span class="tag ${u.planType==="pro"?"ok":"warn"}">${esc(u.planType||"trial")}</span>` : `<span class="tag off">expired</span>`;
+        return `<tr><td>${esc(u.email)}</td><td>${st}</td><td>${days}d</td><td>${esc(fmtD(u.lastLogin))}</td><td style="display:flex;gap:5px"><button class="btn btn-ok btn-xs" data-ext="${u.uid}">+30D</button><button class="btn btn-o btn-xs" data-exp="${u.uid}">Expire</button><button class="btn btn-d btn-xs" data-del="${u.uid}">Del</button></td></tr>`;
+      }).join("");
+      tb.querySelectorAll("[data-ext]").forEach(b => b.onclick = async () => {
+        const u = S.users.find(x => x.uid === b.dataset.ext); if (!u) return;
+        const base = Math.max(Date.now(), u.planExpiresAt||0);
+        await updateDoc(doc(db,"users",u.uid), { planType:"pro", planExpiresAt: base + (Number(S.cfg.PLAN_DAYS)||30)*DAY });
+        toast("+30D added live.");
+      });
+      tb.querySelectorAll("[data-exp]").forEach(b => b.onclick = async () => {
+        await updateDoc(doc(db,"users",b.dataset.exp), { planExpiresAt: Date.now() - 60000 });
+        toast("User plan expired live.");
+      });
+      tb.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+        await deleteDoc(doc(db,"users",b.dataset.del));
+        toast("Firestore profile deleted (Auth login Firebase Console se disable karo).");
+      });
+    }
+
+    function renderPayments() {
+      const tb = $("p-body");
+      if (!S.payments.length) { tb.innerHTML = `<tr><td colspan="6" style="color:var(--faint)">No UTR requests yet.</td></tr>`; return; }
+      tb.innerHTML = S.payments.map(p => {
+        const cls = p.status==="approved"?"ok":p.status==="rejected"?"off":"warn";
+        const acts = p.status==="pending" ? `<button class="btn btn-ok btn-xs" data-app="${esc(p.utr)}">Approve</button> <button class="btn btn-d btn-xs" data-rej="${esc(p.utr)}">Reject</button>` : "—";
+        return `<tr><td>${esc(p.email)}</td><td>₹${esc(p.amount)}</td><td>${esc(p.utr)}</td><td>${esc(fmtD(p.createdAt))}</td><td><span class="tag ${cls}">${esc(p.status)}</span></td><td>${acts}</td></tr>`;
+      }).join("");
+      tb.querySelectorAll("[data-app]").forEach(b => b.onclick = async () => {
+        const p = S.payments.find(x => x.utr === b.dataset.app); if (!p) return;
+        const uRef = doc(db,"users",p.uid), pRef = doc(db,"payments",p.utr);
+        const uSnap = await getDoc(uRef);
+        const days = Number(p.planDays || S.cfg.PLAN_DAYS || 30);
+        const batch = writeBatch(db);
+        if (uSnap.exists()) {
+          const base = Math.max(Date.now(), uSnap.data().planExpiresAt || 0);
+          batch.update(uRef, { planType:"pro", planExpiresAt: base + days*DAY });
+        } else {
+          batch.set(uRef, { email:p.email, planType:"pro", planExpiresAt: Date.now()+days*DAY, registeredAt:Date.now(), lastLogin:Date.now() });
+        }
+        batch.update(pRef, { status:"approved", resolvedAt:Date.now() });
+        await batch.commit();
+        toast(`Approved! ${p.email} unlocked live.`);
+      });
+      tb.querySelectorAll("[data-rej]").forEach(b => b.onclick = async () => {
+        await updateDoc(doc(db,"payments",b.dataset.rej), { status:"rejected", resolvedAt:Date.now() });
+        toast("Request rejected live.");
+      });
+    }
+
+    function renderMovies() {
+      const box = $("m-list");
+      box.innerHTML = S.movies.length ? S.movies.map(m => `<div class="row-card"><div><b>${esc(m.title)}</b><div style="font-family:var(--fm);font-size:10px;color:var(--dim)">${m.language==="hi"?"HI":"EN"} · ${esc(m.year||"—")} · ★ ${esc(m.rating||0)}</div></div><button class="btn btn-d btn-xs" data-dm="${m.id}">Delete</button></div>`).join("") : `<div style="font-family:var(--fm);font-size:11px;color:var(--faint)">No custom movies added yet.</div>`;
+      box.querySelectorAll("[data-dm]").forEach(b => b.onclick = async () => { await deleteDoc(doc(db,"movies",b.dataset.dm)); toast("Movie deleted."); });
+    }
+
+    ["c-qr","c-upi","c-price","c-payee"].forEach(id => $(id).addEventListener("input", renderQrPreview));
+
+    $("c-qr-file").onchange = async e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        S.qrData = await compressQrFile(f);
+        $("c-qr").value = "";
+        renderQrPreview();
+        toast("QR ready — ab Save Payment & QR Settings dabao.");
+      } catch (err) {
+        toast(err.message);
+        e.target.value = "";
+      }
+    };
+
+    $("btn-clr-qr").onclick = async () => {
+      S.qrData = ""; $("c-qr").value = ""; $("c-qr-file").value = "";
+      try {
+        await setDoc(doc(db,"config","app"), { QR_IMAGE_URL:"" }, { merge:true });
+        toast("Custom QR cleared.");
+      } catch (err) { toast(err.message); }
+    };
+
+    $("btn-save-st").onclick = async () => {
+      try {
+        await setDoc(doc(db,"config","app"), { siteMode:$("c-mode").value, announcement:$("c-msg").value.trim() }, { merge:true });
+        toast("Live status published.");
+      } catch (err) { toast(err.message); }
+    };
+
+    $("btn-save-pay").onclick = async () => {
+      try {
+        const trialRaw = $("c-trial").value.trim();
+        const trialDays = trialRaw === "" ? 30 : Math.min(30, Math.max(0, Number(trialRaw)));
+        const qrInput = $("c-qr").value.trim();
+        const existingQr = (S.cfg.QR_IMAGE_URL || "").startsWith("data:image/") ? S.cfg.QR_IMAGE_URL : "";
+        const finalQr = S.qrData || qrInput || existingQr;
+        await setDoc(doc(db,"config","app"), {
+          ADMIN_EMAIL: $("c-aem").value.trim() || APP_DEFAULTS.ADMIN_EMAIL,
+          UPI_ID: $("c-upi").value.trim(),
+          PAYEE_NAME: $("c-payee").value.trim() || "Reto Movie",
+          PRICE_INR: Number($("c-price").value) || 30,
+          TRIAL_DAYS: trialDays,
+          PLAN_DAYS: Number($("c-days").value) || 30,
+          QR_IMAGE_URL: finalQr
+        }, { merge:true });
+        S.qrData = "";
+        $("c-qr-file").value = "";
+        toast("Payment & QR settings live saved!");
+      } catch (err) { toast(err.message); }
+    };
+
+    $("btn-save-srv").onclick = async () => {
+      try {
+        const servers = [0,1,2,3,4,5].map(i => ({
+          name: document.querySelector(`[data-sn="${i}"]`).value.trim() || `SRV-0${i+2}`,
+          health: document.querySelector(`[data-sh="${i}"]`).value,
+          url: document.querySelector(`[data-su="${i}"]`).value.trim()
+        }));
+        await setDoc(doc(db,"config","app"), { servers }, { merge:true });
+        toast("Servers live updated.");
+      } catch (err) { toast(err.message); }
+    };
+
+    $("btn-add-m").onclick = async () => {
+      const title = $("m-t").value.trim(); if (!title) return toast("Title daalo.");
+      try {
+        await addDoc(collection(db,"movies"), {
+          title, language:$("m-l").value, genre_ids:[Number($("m-g").value)], year:$("m-y").value.trim()||"2026",
+          rating:Number($("m-r").value)||0, poster:$("m-p").value.trim(), backdrop:$("m-p").value.trim(),
+          embedUrl:$("m-e").value.trim(), overview:$("m-o").value.trim()||"Curated on Reto Movie.", createdAt:Date.now()
+        });
+        ["m-t","m-y","m-r","m-p","m-e","m-o"].forEach(id => $(id).value="");
+        toast("Movie live published.");
+      } catch (err) { toast(err.message); }
+    };
+
+    $("btn-exp").onclick = () => {
+      const data = S.users.map(u => ({ email:u.email, planType:u.planType, planExpiresAt:u.planExpiresAt, lastLogin:u.lastLogin }));
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})); a.download="reto-movie-users.json"; a.click(); URL.revokeObjectURL(a.href);
+    };
+
+    onAuthStateChanged(auth, user => {
+      clearSubs();
+      if (!user) { $("admin-view").classList.add("hidden"); $("login-view").classList.remove("hidden"); return; }
+      const deny = async () => {
+        clearSubs(); await signOut(auth);
+        $("a-err").textContent = "Access denied: Ye account Firestore Rules mein Admin UID nahi hai.";
+        $("a-err").classList.remove("hidden");
+      };
+      S.unsubs.push(onSnapshot(collection(db,"users"), snap => {
+        $("login-view").classList.add("hidden"); $("admin-view").classList.remove("hidden"); $("a-badge").textContent = user.email;
+        S.users = snap.docs.map(d => ({ uid:d.id, ...d.data() })).sort((a,b) => (b.registeredAt||0)-(a.registeredAt||0));
+        renderUsers(); renderStats();
+      }, deny));
+      S.unsubs.push(onSnapshot(collection(db,"payments"), snap => {
+        S.payments = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+        renderPayments(); renderStats();
+      }, () => {}));
+      S.unsubs.push(onSnapshot(collection(db,"movies"), snap => {
+        S.movies = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+        renderMovies(); renderStats();
+      }, () => {}));
+      S.unsubs.push(onSnapshot(doc(db,"config","app"), snap => {
+        S.cfg = snap.exists() ? snap.data() : {};
+        fillConfig();
+      }, () => {}));
+    });
+  </script>
+</body>
+</html>
